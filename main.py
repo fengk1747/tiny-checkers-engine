@@ -11,7 +11,7 @@ for i in range(32):
    c,d=a+dr,b+df
    if 0<=c<8 and 0<=d<8:g.append((m,c*4+(d-(c&1))//2,dr))
  S.append(s);G.append(g)
-BUD=30000
+BUD=25000
 N=0
 TT={}
 class X(Exception):pass
