@@ -9,7 +9,7 @@ for i in range(32):
   if 0<=a<8 and 0<=b<8:
    m=a*4+(b-(a&1))//2;s.append((m,dr))
    c,d=a+dr,b+df
-   if 0<=c<8 and 0<=d<8:g.append((m,c*4+(d-(c&1))//2))
+   if 0<=c<8 and 0<=d<8:g.append((m,c*4+(d-(c&1))//2,dr))
  S.append(s);G.append(g)
 BUD=25000
 N=0
@@ -25,8 +25,8 @@ def ev(b):
  return t
 def jp(b,i,p,s,pa,ca,out):
  f=0
- for m,l in G[i]:
-  if b[m]*s<0 and b[l]==0:
+ for m,l,dr in G[i]:
+  if (p*p==4 or dr*s>0) and b[m]*s<0 and b[l]==0:
    f=1;c=b[:];c[m]=0;c[l]=p;c[i]=0
    if p==1 and l>27 or p==-1 and l<4:out.append((pa+(l,),ca+(m,)))
    else:jp(c,l,p,s,pa+(l,),ca+(m,),out)
