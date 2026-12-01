@@ -11,7 +11,7 @@ for i in range(32):
    c,d=a+dr,b+df
    if 0<=c<8 and 0<=d<8:g.append((m,c*4+(d-(c&1))//2,dr))
  S.append(s);G.append(g)
-BUD=25000
+BUD=30000
 N=0
 TT={}
 class X(Exception):pass
@@ -54,13 +54,15 @@ def ab(b,s,d,a,be):
  if N>BUD:raise X
  ms=gen(b,s)
  if not ms:return-10000-d
- if d<=0 and not ms[0][1]:return s*ev(b)
- k=bytes([x+2 for x in b])+(b"\1"if s>0 else b"\0")
- e=TT.get(k)
- if e and e[0]>=d:
-  if e[2]==0:return e[1]
-  if e[2]==1 and e[1]>=be:return e[1]
-  if e[2]==2 and e[1]<=a:return e[1]
+ if d<=0 and(not ms[0][1]or d<=-5):return s*ev(b)
+ e=None
+ if d>0:
+  k=bytes([x+2 for x in b])+(b"\1"if s>0 else b"\0")
+  e=TT.get(k)
+  if e and e[0]>=d:
+   if e[2]==0:return e[1]
+   if e[2]==1 and e[1]>=be:return e[1]
+   if e[2]==2 and e[1]<=a:return e[1]
  if e and e[3] in ms:ms=[e[3]]+[m for m in ms if m!=e[3]]
  elif ms[0][1]:ms.sort(key=lambda m:-len(m[1]))
  ao=a;bs=-10**9;bm=None
@@ -69,7 +71,7 @@ def ab(b,s,d,a,be):
   if v>bs:bs=v;bm=mv
   if v>a:a=v
   if a>=be:break
- TT[k]=(d,bs,1 if bs>=be else 2 if bs<=ao else 0,bm)
+ if d>0:TT[k]=(d,bs,1 if bs>=be else 2 if bs<=ao else 0,bm)
  return bs
 def srch(b,s,ms):
  global N
